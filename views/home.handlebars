@@ -1,0 +1,34 @@
+<h2>{{titulo}}</h2>
+<p>Conectado mediante {{protocolo}}</p>
+
+{{#if hayProductos}}
+<ul id="lista">
+    {{#each productos}}
+    <li>{{this.title}}: ${{this.price}} || {{this.category}} || ID:{{this._id}}
+        {{#if this.status}}
+        ✅ Stock: {{this.stock}}
+        {{else}}
+        ❌
+        {{/if}}
+    </li>
+
+    {{/each}}
+</ul>
+
+<a href="http://localhost:8080/?limit={{limit}}&page={{prevPage}}">
+    <button id="btnPrevPage" {{#unless hasPrevPage}}disabled{{/unless }}>◀</button>
+</a>
+Pagina: {{page}} de {{totalPages}}
+<a href="http://localhost:8080/?limit={{limit}}&page={{nextPage}}">
+    <button id="btnNextPage" {{#unless hasNextPage}}disabled{{/unless }}>▶</button>
+</a>
+
+<br>
+Mostrando {{limit}} Elementos
+
+{{else}}
+<p>No Hay Productos para listar</p>
+{{/if}}
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script src="/clientHTML.js" limit={{limit}}></script>
